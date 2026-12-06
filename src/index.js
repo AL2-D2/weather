@@ -1,5 +1,5 @@
 import "./style.css";
+import { setupFormHandler } from "./inputHandler.js";
 import { getWeatherData } from "./data.js";
 
-const weather = await getWeatherData("united states");
-console.log(weather);
+setupFormHandler(getWeatherData);

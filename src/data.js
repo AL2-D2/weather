@@ -8,8 +8,9 @@ async function getRawData(placeName) {
         const temperature = data.currentConditions.temp;
         const weatherCondition = data.currentConditions.conditions;
         const feelsLike = data.currentConditions.feelslike;
+        const location = data.resolvedAddress;
 
-        return { temperature, weatherCondition, feelsLike };
+        return { temperature, weatherCondition, feelsLike, location };
     } catch (err) {
         console.log(err);
     }
