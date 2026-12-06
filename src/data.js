@@ -1,8 +1,8 @@
 const API_KEY = "NWNB29DXSFGEDL69F626QQRKZ";
 
-async function getRawData(placeName) {
+async function getRawData(placeName, unit = "metric") {
     try {
-        const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${placeName}?unitGroup=metric&key=${API_KEY}&contentType=json`);
+        const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${placeName}?unitGroup=${unit}&key=${API_KEY}&contentType=json`);
         const data = await response.json();
 
         const temperature = data.currentConditions.temp;
@@ -16,7 +16,7 @@ async function getRawData(placeName) {
     }
 }
 
-export async function getWeatherData(placeName) {
-    const weather = await getRawData(placeName);
+export async function getWeatherData(placeName, unit) {
+    const weather = await getRawData(placeName, unit);
     return weather;
 }
